@@ -1,0 +1,231 @@
+:root {
+    --bg-page: #f4efe6;
+    --text-primary: #111111;
+    --text-color-light: #555555;
+    --bg-container: #ffffff;
+    --bg-track: #e0e0e0;
+    
+    --accent-orange: #d35436;
+    --color-safe: #2ecc71;
+    --color-monitor: #f39c12;
+    --color-alert: #e74c3c;
+}
+
+:root.dark-mode {
+    --bg-page: #f4efe6; /* Kept cream to match original design */
+    --text-primary: #111111;
+    --text-color-light: #555555;
+    
+    /* The container itself is the dark card */
+    --bg-container: #101014;
+    --bg-track: #2a2a2a;
+    --text-container: #888888;
+    --text-container-highlight: #b08d4b; /* Goldish yellow */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Audiowide', cursive;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.page-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.back-btn {
+    color: var(--text-primary);
+    transition: opacity 0.3s;
+}
+.back-btn:hover {
+    opacity: 0.7;
+}
+
+.icon-btn.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 8px;
+}
+
+.page-title {
+    font-family: 'Zen Dots', cursive;
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 50px;
+}
+
+.highlight-orange {
+    color: var(--accent-orange);
+}
+
+/* Dark Container */
+.model-container {
+    background-color: var(--bg-container);
+    border-radius: 8px;
+    padding: 60px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.container-title {
+    font-family: 'Zen Dots', cursive;
+    color: var(--text-container-highlight, #b08d4b);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 60px;
+}
+
+.dark-mode .container-title {
+    color: var(--text-container-highlight);
+}
+
+/* Student Tracks */
+.student-trackers {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.track-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-family: 'Audiowide', cursive;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--text-container, #888);
+}
+
+.progress-bar-bg {
+    height: 12px;
+    background-color: var(--bg-track);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s ease-in-out;
+}
+
+/* The actual bar represents the fill color slightly darker and transparent in the design, 
+   but for clarity we'll use solid colors matching the scale */
+.fill-safe { background-color: rgba(46, 204, 113, 0.4); }
+.fill-monitor { background-color: rgba(243, 156, 18, 0.4); }
+.fill-alert { background-color: rgba(231, 76, 60, 0.4); }
+
+/* Bottom Scale Axis */
+.scale-axis {
+    display: flex;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    padding: 0 2px; /* Slight inset to match bars above */
+}
+
+.scale-segment { height: 100%; }
+.safe-segment { width: 30%; background-color: var(--color-safe); }
+.monitor-segment { width: 30%; background-color: var(--color-monitor); }
+.alert-segment { width: 40%; background-color: var(--color-alert); }
+
+.scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Audiowide', cursive;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.scale-label {
+    flex: 1;
+    text-align: center;
+}
+.scale-label:first-child { text-align: left; padding-left: 5%; }
+.scale-label:last-child { text-align: right; padding-right: 15%; } /* Offset to align with 0.8 mark */
+
+.color-safe { color: var(--color-safe); }
+.color-monitor { color: var(--color-monitor); }
+.color-alert { color: var(--color-alert); }
+
+/* Integration Preview Actions */
+.integration-preview {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.integration-preview h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: var(--text-color-light);
+}
+
+.preview-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.integration-btn {
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: opacity 0.3s, transform 0.2s;
+}
+
+.integration-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.teacher-btn {
+    background-color: #1a1a2e; /* dark teacher vibe */
+    color: white;
+}
+
+.student-btn {
+    background-color: #4381ff; /* blue student vibe */
+    color: white;
+}
+
+/* Light mode overrides for the inner container if we want to allow it to be light */
+:root:not(.dark-mode) .model-container {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+:root:not(.dark-mode) .container-title {
+    color: var(--accent-orange);
+}
+:root:not(.dark-mode) .track-header {
+    color: var(--text-color-light);
+}
+:root:not(.dark-mode) .progress-bar-bg {
+    background-color: #edf2f7;
+}
+
+.width-18 { width: 18%; }
+.width-51 { width: 51%; }
+.width-82 { width: 82%; }

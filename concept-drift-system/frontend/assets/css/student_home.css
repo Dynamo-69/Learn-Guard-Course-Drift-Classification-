@@ -1,0 +1,306 @@
+:root {
+    --hr-dark-bg: #0e141e;
+    --hr-card-bg: #1c212a;
+    --hr-border: #2d3748;
+    --hr-green: #00ea64;
+    --hr-blue: #00a2ed;
+    --hr-text-main: #f7fafc;
+    --hr-text-muted: #a0aec0;
+}
+
+.hr-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body.hr-body { background-color: var(--hr-dark-bg); }
+.hr-sidebar { background-color: var(--hr-card-bg); border-right-color: var(--hr-border); }
+.hr-notification-dot { background: var(--hr-green); color: #000; }
+.nav-item.hr-nav-item-active { background: rgba(0, 234, 100, 0.1); color: var(--hr-green); }
+.nav-item.hr-nav-item { color: var(--hr-text-muted); }
+.nav-item.hr-nav-logout { color: #718096; }
+.hr-main-content { background-color: var(--hr-dark-bg); }
+
+.hr-width-33 { width: 33%; }
+.hr-width-13 { width: 13%; }
+
+.hr-banner {
+    background-color: var(--hr-blue);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-size: 14px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.hr-banner .hr-btn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-left: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.hr-banner .hr-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.hr-banner .hr-close {
+    position: absolute;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.hr-section {
+    margin-bottom: 40px;
+}
+
+.hr-section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-main, var(--hr-text-main));
+}
+
+.hr-card {
+    background: var(--hr-card-bg);
+    border: 1px solid var(--hr-border);
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.2s;
+}
+
+.hr-card:hover {
+    border-color: #4a5568;
+}
+
+.hr-card-left h3 {
+    font-size: 18px;
+    color: var(--hr-text-main);
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.hr-card-left p {
+    font-size: 13px;
+    color: var(--hr-text-muted);
+}
+
+.hr-btn-green {
+    background: var(--hr-green);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.hr-btn-green:hover {
+    background: #00d65b;
+}
+
+.hr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.hr-test-card {
+    background: var(--hr-card-bg);
+    border: 1px solid var(--hr-border);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 140px;
+    transition: border-color 0.2s;
+}
+
+.hr-test-card:hover {
+    border-color: #4a5568;
+}
+
+.hr-test-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: auto;
+}
+
+.hr-test-header svg {
+    color: var(--hr-text-main);
+}
+
+.hr-test-header h3 {
+    font-size: 16px;
+    color: var(--hr-text-main);
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.hr-progress-container {
+    margin-top: 30px;
+}
+
+.hr-progress-bar {
+    height: 4px;
+    background: #2d3748;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    width: 85%;
+}
+
+.hr-progress-fill {
+    height: 100%;
+    background: var(--hr-green);
+    border-radius: 2px;
+}
+
+.hr-progress-text {
+    font-size: 12px;
+    color: var(--hr-text-main);
+    font-weight: 600;
+}
+
+.hr-progress-text span {
+    color: var(--hr-text-muted);
+    font-weight: normal;
+}
+
+.hr-test-card .hr-arrow {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #4a5568;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--hr-text-muted);
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.hr-test-card .hr-arrow:hover {
+    background: #2d3748;
+    color: #fff;
+    border-color: #a0aec0;
+}
+
+/* Drift Popup Styles */
+.drift-popup {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--hr-card-bg);
+    border: 1px solid var(--hr-border);
+    border-left: 4px solid #e74c3c;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: 340px;
+    z-index: 1000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.drift-popup.hide {
+    animation: slideOut 0.5s ease-in forwards;
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(120%); opacity: 0; }
+}
+
+.drift-popup h4 {
+    color: var(--hr-text-main);
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.drift-popup p {
+    color: var(--hr-text-muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.drift-popup-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.drift-btn-primary {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.drift-btn-primary:hover {
+    background: #c0392b;
+}
+
+.drift-btn-secondary {
+    background: transparent;
+    color: var(--hr-text-muted);
+    border: 1px solid #4a5568;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.drift-btn-secondary:hover {
+    background: #2d3748;
+    color: white;
+}
+
+.msg-alert-border {
+    border-left: 4px solid #e74c3c !important;
+}

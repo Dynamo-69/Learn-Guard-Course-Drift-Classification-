@@ -1,0 +1,215 @@
+:root {
+    /* Define variables for the unique color palette of the features page */
+    --bg-cream: #f4efe6;
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --accent-orange: #d35436;
+    --accent-teal: #4b8b7e;
+    --border-line: #d1c8b8;
+    --divider-bar: #333333;
+}
+
+/* Dark Mode Overrides */
+:root.dark-mode {
+    --bg-cream: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-orange: #f27456;
+    --accent-teal: #66c2b0;
+    --border-line: #444444;
+    --divider-bar: #555555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Audiowide', cursive;
+    background-color: var(--bg-cream);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.features-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.features-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.back-btn {
+    color: var(--text-primary);
+    transition: opacity 0.3s;
+}
+.back-btn:hover {
+    opacity: 0.7;
+}
+
+.icon-btn.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 8px;
+}
+
+.main-title {
+    font-family: 'Zen Dots', cursive;
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 60px;
+}
+
+.highlight-orange {
+    color: var(--accent-orange);
+}
+
+/* Split Container Layout */
+.features-split-container {
+    display: flex;
+    position: relative; /* For absolutely positioning the divider */
+    border: 1px solid var(--border-line);
+}
+
+.feature-column {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+}
+
+.students-col {
+    border-right: 1px solid var(--border-line);
+}
+
+/* Column Header */
+.column-header {
+    margin-bottom: 50px;
+}
+
+.eyebrow-text {
+    font-family: 'Audiowide', cursive;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--accent-teal);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.feature-column h2 {
+    font-family: 'Zen Dots', cursive;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+/* Feature List */
+.feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Pushes the bottom feature down */
+}
+
+.feature-list li {
+    display: flex;
+    align-items: flex-start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.feature-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 80px; /* Space before the black bar */
+}
+
+.arrow-icon {
+    color: var(--accent-orange);
+    font-size: 14px;
+    margin-right: 15px;
+    margin-top: 2px;
+    line-height: 1.5;
+}
+
+.feature-list p, .bottom-feature p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* Bottom Feature below the horizontal line */
+.bottom-feature {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 60px; /* Space after the black bar */
+}
+
+.feature-item {
+    display: flex;
+}
+
+/* Horizontal Divider Bar */
+.horizontal-divider {
+    position: absolute;
+    left: -40px; /* Extend outside the container */
+    right: -40px;
+    bottom: 140px; /* Position it above the bottom features */
+    height: 16px;
+    background-color: var(--divider-bar);
+    z-index: 10;
+}
+
+.next-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 40px;
+}
+
+.next-link {
+    font-family: 'Audiowide', cursive;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--accent-teal);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+.next-link:hover {
+    border-bottom-color: var(--accent-teal);
+}
+
+/* Responsive adjustment */
+@media (max-width: 900px) {
+    .features-split-container {
+        flex-direction: column;
+    }
+    .students-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border-line);
+    }
+    .horizontal-divider {
+        display: none; /* Hide complex bar on mobile */
+    }
+    .feature-list li:last-child {
+        border-bottom: 1px solid var(--border-line);
+        padding-bottom: 24px;
+    }
+    .bottom-feature {
+        padding-top: 24px;
+    }
+}
