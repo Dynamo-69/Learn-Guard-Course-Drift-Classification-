@@ -50,14 +50,14 @@
 body {
     background-color: var(--bg-main);
     color: var(--text-main);
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
 }
 
 h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
-    font-family: 'Zen Dots', cursive;
+    font-family: 'Orbitron', sans-serif;
     letter-spacing: 1px;
 }
 
@@ -146,7 +146,7 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
     border: 1px solid rgba(255,255,255,0.2);
     color: white;
     padding: 8px 20px;
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -281,7 +281,7 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
     text-orientation: mixed;
     background: white;
     color: black;
-    font-family: 'Zen Dots', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-weight: 900;
     padding: 10px 4px;
     font-size: 12px;
@@ -336,7 +336,7 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
 }
 
 .metric-value {
-    font-family: 'Zen Dots', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-size: 48px;
     font-weight: 900;
     color: var(--accent-green);
@@ -356,7 +356,7 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
 }
 
 .sale-label { font-size: 10px; color: var(--accent-red); }
-.sale-value { font-family: 'Zen Dots', cursive; font-size: 24px; font-weight: 900; }
+.sale-value { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; }
 
 /* Roster Section */
 .section-header {
@@ -387,7 +387,7 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
     padding: 6px 12px;
     font-size: 12px;
     cursor: pointer;
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-weight: 600;
     transition: all 0.3s;
 }
@@ -478,7 +478,7 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
 }
 
 .student-info { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.student-date { font-family: 'Zen Dots', cursive; font-size: 14px; font-weight: 700; color: white; }
+.student-date { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: white; }
 .student-name { color: var(--text-muted); font-size: 12px; }
 
 .score-badge {
@@ -486,7 +486,7 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
     border-radius: 4px;
     font-size: 11px;
     font-weight: 600;
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
 }
 
 .score-safe { color: var(--accent-green); background: rgba(0, 250, 154, 0.1); border: 1px solid rgba(0, 250, 154, 0.3); }
@@ -516,3 +516,4 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
     background: var(--accent-purple);
     box-shadow: 0 0 8px var(--accent-purple);
 }
+

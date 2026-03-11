@@ -27,7 +27,7 @@
 }
 
 body {
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     background-color: var(--bg-cream);
     color: var(--text-primary);
     min-height: 100vh;
@@ -67,7 +67,7 @@ body {
 }
 
 .main-title {
-    font-family: 'Zen Dots', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-size: 64px;
     font-weight: 700;
     letter-spacing: -2px;
@@ -96,13 +96,20 @@ body {
     border-right: 1px solid var(--border-line);
 }
 
+/* Single Column Override */
+.single-column .feature-column {
+    border-right: none;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 /* Column Header */
 .column-header {
     margin-bottom: 50px;
 }
 
 .eyebrow-text {
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 4px;
@@ -113,7 +120,7 @@ body {
 }
 
 .feature-column h2 {
-    font-family: 'Zen Dots', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-size: 48px;
     font-weight: 700;
 }
@@ -181,7 +188,7 @@ body {
 }
 
 .next-link {
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-size: 16px;
     font-weight: 500;
     color: var(--accent-teal);
@@ -193,6 +200,29 @@ body {
     border-bottom-color: var(--accent-teal);
 }
 
+/* Two large buttons for landing page mode */
+.feature-button {
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit; /* inherit from container */
+    width: 100%; /* Fill container */
+    display: block; /* So the link takes full space */
+    text-decoration: none; /* In case changing to an a tag */
+}
+
+.feature-button:hover .column-header h2 {
+    color: var(--accent-orange);
+    transition: color 0.3s;
+}
+
+.feature-button:hover .arrow-icon {
+    transform: translateX(5px);
+    transition: transform 0.3s;
+}
+
 /* Responsive adjustment */
 @media (max-width: 900px) {
     .features-split-container {
@@ -201,6 +231,9 @@ body {
     .students-col {
         border-right: none;
         border-bottom: 1px solid var(--border-line);
+    }
+    .single-column .feature-column {
+        padding: 40px 20px;
     }
     .horizontal-divider {
         display: none; /* Hide complex bar on mobile */
@@ -213,3 +246,4 @@ body {
         padding-top: 24px;
     }
 }
+

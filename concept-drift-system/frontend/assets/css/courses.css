@@ -88,14 +88,14 @@
 body {
     background-color: var(--bg-main);
     color: var(--text-main);
-    font-family: 'Audiowide', cursive;
+    font-family: 'Inter', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
 }
 
 h1, h2, h3, .logo-text, .v-text, .nav-links a, .take-test-btn {
-    font-family: 'Zen Dots', cursive;
+    font-family: 'Inter', sans-serif;
     letter-spacing: 1px;
 }
 
@@ -105,7 +105,7 @@ h1, h2, h3, .logo-text, .v-text, .nav-links a, .take-test-btn {
 }
 
 .course-card .stat h4 {
-    font-family: 'Audiowide', cursive;
+    font-family: 'Inter', sans-serif;
 }
 
 /* Background Grid Effect (Gamified Look) */
@@ -163,7 +163,7 @@ h1, h2, h3, .logo-text, .v-text, .nav-links a, .take-test-btn {
     text-orientation: mixed;
     transform: rotate(180deg);
     padding: 30px 0;
-    font-family: 'Zen Dots', cursive;
+    font-family: 'Inter', sans-serif;
     letter-spacing: 2px;
     color: rgba(255, 255, 255, 0.4);
     cursor: pointer;
@@ -289,7 +289,7 @@ h1, h2, h3, .logo-text, .v-text, .nav-links a, .take-test-btn {
     outline: none;
     color: var(--text-main);
     padding-left: 10px;
-    font-family: 'Audiowide', cursive;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     width: 200px;
 }
@@ -534,3 +534,4 @@ h1, h2, h3, .logo-text, .v-text, .nav-links a, .take-test-btn {
     font-weight: bold;
     text-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
 }
+

@@ -1,0 +1,288 @@
+:root {
+    --bg-main: #064087; /* For body behind the card */
+    --card-bg-white: #ffffff;
+    --text-dark: #333333;
+    --text-gray: #a0a0a0;
+    --input-bg: #f4f6fb;
+    --btn-blue-start: #002366;
+    --btn-blue-end: #0a64d1;
+    --link-color: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #064087 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main Container */
+.login-container {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    height: 550px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* Left Illustration Side */
+.illustration-side {
+    flex: 1;
+    background: linear-gradient(to bottom, #083c79, #0280d4);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Form Side */
+.form-side {
+    flex: 1;
+    background: var(--card-bg-white);
+    padding: 60px 50px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography */
+h1 {
+    color: #0b5fb4;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.title-underline {
+    width: 40px;
+    height: 3px;
+    background-color: #0b5fb4;
+    margin-bottom: 25px;
+}
+
+p.subtitle {
+    color: var(--text-gray);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* Dynamic State Container */
+.step-container {
+    display: none;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.step-container.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Buttons in Selection Steps */
+.selection-btn {
+    background: white;
+    border: 2px solid var(--input-bg);
+    color: var(--text-dark);
+    padding: 15px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: all 0.2s ease;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.selection-btn:hover {
+    border-color: #0b5fb4;
+    color: #0b5fb4;
+    background: #f4f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(11, 95, 180, 0.1);
+}
+
+.selection-btn svg {
+    stroke: currentColor;
+}
+
+/* Form Inputs Container */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-gray);
+}
+
+.input-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.form-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 12px 15px 12px 40px;
+    font-size: 14px;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+}
+
+.form-input::placeholder {
+    color: var(--text-gray);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #0b5fb4;
+    background: white;
+}
+
+/* Form Options (Remember / Forgot) */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 12px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    color: var(--text-gray);
+    cursor: pointer;
+}
+
+.remember-me input {
+    margin-right: 8px;
+    accent-color: #0b5fb4;
+}
+
+.forgot-link {
+    color: var(--text-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: #0b5fb4;
+}
+
+/* Primary Submit Button */
+.submit-btn {
+    background: linear-gradient(to right, var(--btn-blue-start), var(--btn-blue-end));
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: max-content;
+    gap: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(10, 100, 209, 0.3);
+}
+
+/* Bottom Links */
+.bottom-links {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-link {
+    color: var(--text-gray);
+    font-size: 12px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.back-link:hover {
+    color: #0b5fb4;
+}
+
+.secondary-link {
+    color: var(--text-gray);
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.secondary-link:hover {
+    color: #0b5fb4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 600px;
+    }
+    .illustration-side {
+        height: 200px;
+        flex: none;
+    }
+    .form-side {
+        padding: 40px 30px;
+    }
+}
+
+.login-branding {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    z-index: 10;
+    letter-spacing: 1px;
+}
+.login-branding span {
+    color: #f39c12;
+    font-weight: 400;
+}
+

@@ -1,0 +1,210 @@
+:root {
+    --test-bg: #09090b; /* Very dark background */
+    --card-bg: #111111; /* Card dark bg */
+    --card-text: #a1a1aa; /* Light gray text */
+    --card-title: #ffffff; /* White title */
+    --card-border: #27272a; /* Subtle border */
+    --ill-bg: #f4f4f5; /* Light illustration background */
+}
+
+.test-dashboard-wrapper {
+    padding: 40px;
+    background-color: var(--test-bg);
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: var(--card-title);
+}
+
+.test-dashboard-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.test-dashboard-title {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+/* --- The 6 Card Grid --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Top Illustration Area */
+.feature-ill {
+    background: var(--ill-bg);
+    height: 180px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Bottom Text Area */
+.feature-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.feature-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--card-title);
+}
+
+.feature-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--card-text);
+    margin-bottom: 24px;
+    flex: 1; /* Pushes button to bottom */
+}
+
+.try-demo-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.try-demo-btn:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.4);
+}
+
+/* --- Illustration Mockups (CSS Art based on Image 2) --- */
+.mock-window {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    width: 90%;
+    height: 120px;
+    position: relative;
+    padding: 15px;
+}
+
+/* Card 1: Timer */
+.mock-timer-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.mock-timer-top span {
+    font-weight: 600;
+    font-size: 12px;
+    color: #333;
+}
+.mock-circle {
+    width: 14px; height: 14px; border-radius: 50%; border: 3px solid #ff4757;
+}
+
+/* Card 2: Tab switch warning */
+.mock-warning {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-30%, -60%);
+    background: #fffbf0;
+    border: 1px solid #ffeaa7;
+    border-radius: 6px;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 2;
+    font-size: 10px;
+    width: 140px;
+    text-align: center;
+}
+.mock-warning-icon {
+    color: #f39c12; font-size: 20px; font-weight: bold; margin-bottom: 5px;
+}
+
+/* Card 3: Brand Certificate */
+.mock-cert {
+    background: #fff;
+    width: 140px; height: 100px;
+    position: absolute; right: 10px; bottom: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 10px; text-align: center;
+}
+.mock-cert-title { font-size: 10px; font-weight: bold; color: #1e272e; margin-bottom: 5px; }
+.mock-cert-ribbon { width: 40px; height: 40px; background: #0984e3; position: absolute; top: 0; right: 0; clip-path: polygon(100% 0, 0 0, 100% 100%); }
+
+/* Card 4: Feedback */
+.mock-feedback-box {
+    background: #ffeaa7;
+    border-left: 3px solid #fdcb6e;
+    padding: 8px;
+    font-size: 10px;
+    margin-top: 10px;
+    color: #d63031;
+}
+
+/* Card 5: Survey */
+.mock-survey-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 10px;
+}
+.mock-survey-opt {
+    display: flex; gap: 5px; align-items: center; font-size: 10px; color: #666;
+}
+.mock-radio {
+    width: 10px; height: 10px; border: 1px solid #ccc; border-radius: 50%;
+}
+
+/* Card 6: Password Lock */
+.mock-lock-box {
+    width: 160px; height: 110px;
+    background: #fff; border-radius: 8px; margin: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative;
+}
+.mock-lock-icon {
+    width: 24px; height: 24px; background: #ff9f43; border-radius: 50%; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center; color: white; font-size: 10px;
+}
+.mock-pwd-input {
+    width: 100%; border: 1px solid #eee; border-radius: 4px; padding: 5px; font-size: 10px; margin-bottom: 10px;
+}
+.mock-pwd-btn {
+    background: #f1f2f6; border: none; padding: 5px 10px; border-radius: 4px; font-size: 10px; color: #a4b0be; width: 100%;
+}
+

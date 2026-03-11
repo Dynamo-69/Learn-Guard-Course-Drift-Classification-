@@ -32,13 +32,13 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
 }
 
 body {
     background-color: var(--bg-body);
     color: var(--text-primary);
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     margin: 0;
     min-height: 100vh;
     transition: background-color 0.3s;
@@ -233,7 +233,7 @@ body {
 .personal-drift-score .scale-labels {
     display: flex;
     justify-content: space-between;
-    font-family: 'Audiowide', cursive;
+    font-family: 'Orbitron', sans-serif;
     font-size: 10px;
     margin-bottom: 5px;
 }
@@ -477,3 +477,4 @@ body {
     animation: highlightPulse 2s ease-out 3;
     border: 2px solid #e74c3c;
 }
+

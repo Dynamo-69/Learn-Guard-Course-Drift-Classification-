@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Test - LearnGuard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/test_session.css">
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="test-mode">
+
+    <!-- Top Navigation -->
+    <header class="test-navbar">
+        <div style="display:flex; align-items:center; gap:15px;">
+            <img src="assets/images/learnguard_logo.png" alt="LearnGuard Logo" style="height:35px;" onerror="this.src='https://via.placeholder.com/40x40.png?text=Owl'">
+            <div style="font-size: 18px; font-weight: 800; color:#333;">Learn Guard <span style="font-weight:400; color:#1c7ed6;">Student</span></div>
+        </div>
+        <a href="courses.html" style="text-decoration:none; color:#666; font-size:14px;">Exit Test</a>
+    </header>
+
+    <!-- Removed Secure Gate -->
+
+    <!-- Main Active Test Layout -->
+    <div class="test-layout">
+        <aside class="test-sidebar">
+            <h3>Content</h3>
+            <ul class="test-nav-list">
+                <li>Modules</li>
+                <li>Grades</li>
+                <li>Course Content</li>
+                <li class="active" id="ui-sidebar-test-name">Active Test</li>
+            </ul>
+        </aside>
+
+        <main class="test-main">
+            <!-- Phase 2: Active Test Container -->
+            <div class="test-card" id="ui-active-test">
+                <div class="timer-header">
+                    <div class="timer-box">
+                        <div class="timer-circle"></div>
+                        <span id="ui-timer-text">Time left: 1:56:45</span>
+                    </div>
+                </div>
+
+                <div class="question-prompt" id="ui-test-prompt">...</div>
+                
+                <div class="mcq-options" id="ui-mcq-container">
+                    <!-- Radio options injected dynamically -->
+                </div>
+
+                <div class="feedback-box" id="ui-feedback-box">
+                    <strong>Feedback:</strong> <span id="ui-feedback-text"></span>
+                </div>
+
+                <button class="submit-test-btn" id="ui-submit-mcq-btn">Submit Answer</button>
+                <button class="submit-test-btn" id="ui-next-phase-btn" style="display:none; background:#1e90ff;">Continue</button>
+                <div style="clear:both;"></div>
+            </div>
+
+            <!-- Phase 4: Post-Test Survey -->
+            <div class="test-card survey-section" id="ui-survey-section">
+                <h3 style="margin-bottom:10px; color:#2f3542;">Create surveys</h3>
+                <p style="font-size:14px; color:#747d8c; margin-bottom: 25px;">Include a few survey questions at the end of an assessment to gather feedback.</p>
+                
+                <div class="question-prompt">How satisfied are you with our service?</div>
+                <div class="mcq-options">
+                    <label class="mcq-label"><input type="radio" name="survey" class="mcq-radio"> A. Satisfied</label>
+                    <label class="mcq-label"><input type="radio" name="survey" class="mcq-radio"> B. Neutral</label>
+                    <label class="mcq-label"><input type="radio" name="survey" class="mcq-radio"> C. Dissatisfied</label>
+                </div>
+                
+                <button class="submit-test-btn" id="ui-finish-survey-btn" style="background:#1e90ff;">Confirm & Get Certificate</button>
+                <div style="clear:both;"></div>
+            </div>
+
+            <!-- Phase 5: Certification -->
+            <div class="cert-section" id="ui-cert-section">
+                <div class="cert-card">
+                    <div class="cert-ribbon"></div>
+                    <div class="cert-header">CERTIFICATE OF ACHIEVEMENT</div>
+                    <div class="cert-presented">Presented to</div>
+                    <div class="cert-name" id="ui-cert-name">John Doe</div>
+                    <div class="cert-footer">For successfully completing the Concept Sequence & Drift Diagnostic Test.</div>
+                </div>
+                <button class="submit-test-btn" onclick="window.location.href='courses.html'" style="float:none;">Return to Dashboard</button>
+            </div>
+            
+            <!-- Proctoring Warning Bubble (Hidden) -->
+            <div class="proctor-warning-overlay" id="ui-proctor-warning">
+                <div style="font-size: 40px; color: #f39c12; margin-bottom:15px;">⚠️</div>
+                <h3 style="margin:0 0 10px 0;">Prevent tab switching</h3>
+                <p style="color:#666; font-size:14px; margin:0;">We have detected you leaving the Test. This event has been logged.</p>
+                <button onclick="document.getElementById('ui-proctor-warning').style.display='none';" style="margin-top:20px; padding:10px 20px; background:#f39c12; color:white; border:none; border-radius:4px; cursor:pointer;">Acknowledge</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Logic Script -->
+    <script src="assets/js/db.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = LearnGuardDB.getCurrentUser();
+            if(!user || user.role !== 'student') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Fill User Name in Cert
+            document.getElementById('ui-cert-name').innerText = user.email.split('@')[0];
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const testId = urlParams.get('id');
+            const test = LearnGuardDB.getTestById(testId);
+            
+            if(!test) {
+                document.getElementById('ui-test-prompt').innerText = "Test Not Found. Return home.";
+                document.getElementById('ui-submit-mcq-btn').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('ui-sidebar-test-name').innerText = test.title;
+            document.getElementById('ui-test-prompt').innerText = test.prompt;
+
+            // Generate MCQ Radio Options
+            const mcqContainer = document.getElementById('ui-mcq-container');
+            const alphabet = ['A', 'B', 'C', 'D', 'E'];
+            test.options.forEach((opt, idx) => {
+                const letter = alphabet[idx];
+                mcqContainer.innerHTML += `
+                    <label class="mcq-label" id="label-opt-${idx}">
+                        <input type="radio" name="test_answer" value="${opt}" class="mcq-radio" id="input-opt-${idx}">
+                        ${letter}. ${opt}
+                        <span class="icon-slot" style="margin-left:auto;"></span>
+                    </label>
+                `;
+            });
+
+            // Test Starts Immediately
+            startTimer();
+
+            // PHASE 2 Helper: Sticky Timer
+            function startTimer() {
+                let timeLeft = 120 * 60; // 2 hours
+                const timerText = document.getElementById('ui-timer-text');
+                setInterval(() => {
+                    timeLeft--;
+                    const h = Math.floor(timeLeft / 3600);
+                    const m = Math.floor((timeLeft % 3600) / 60);
+                    const s = timeLeft % 60;
+                    timerText.innerText = `Time left: ${h}:${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+                }, 1000);
+            }
+
+            // PHASE 2 Helper: Proctoring (Tab Switch Detection)
+            document.addEventListener("visibilitychange", () => {
+                // Only trigger if test is active and we are away
+                if (document.visibilityState === "hidden" && document.getElementById('ui-active-test').style.display !== 'none') {
+                    document.getElementById('ui-proctor-warning').style.display = 'block';
+                }
+            });
+
+            let startTime = Date.now();
+
+            // PHASE 3: Submit Answer & Instant Feedback
+            document.getElementById('ui-submit-mcq-btn').addEventListener('click', async () => {
+                const selected = document.querySelector('input[name="test_answer"]:checked');
+                if(!selected) {
+                    alert('Please select an option.');
+                    return;
+                }
+
+                const answer = selected.value;
+                const isCorrect = answer.toLowerCase() === test.correctAnswer.toLowerCase();
+                const selectedLabel = selected.closest('.mcq-label');
+                const feedbackBox = document.getElementById('ui-feedback-box');
+                const feedbackText = document.getElementById('ui-feedback-text');
+
+                // Instant Feedback UI styling
+                feedbackBox.style.display = 'block';
+                
+                // Reset styling
+                document.querySelectorAll('.mcq-label').forEach(lbl => {
+                    lbl.classList.remove('submitted-wrong', 'submitted-right');
+                    lbl.querySelector('.icon-slot').innerText = '';
+                });
+
+                if(isCorrect) {
+                    selectedLabel.classList.add('submitted-right');
+                    selectedLabel.querySelector('.icon-slot').innerText = '✓';
+                    feedbackBox.style.backgroundColor = '#d4edda';
+                    feedbackBox.style.borderColor = '#c3e6cb';
+                    feedbackBox.style.color = '#155724';
+                    feedbackText.innerText = 'Correct! Excellent pattern recognition.';
+                } else {
+                    selectedLabel.classList.add('submitted-wrong');
+                    selectedLabel.querySelector('.icon-slot').innerText = '❌';
+                    feedbackText.innerText = `That is incorrect, study section "${test.courseId}" again.`;
+                }
+
+                // Swap buttons
+                document.getElementById('ui-submit-mcq-btn').style.display = 'none';
+                document.getElementById('ui-next-phase-btn').style.display = 'block';
+
+                // Send interaction to ADWIN Backend
+                const timeTaken = Math.round((Date.now() - startTime) / 1000);
+                try {
+                    const response = await fetch('http://127.0.0.1:8000/submit_answer', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            student_id: user.email,
+                            question_id: test.id,
+                            correct: isCorrect ? 1 : 0,
+                            time_taken: timeTaken,
+                            retries: 0,
+                            topic: test.courseId
+                        })
+                    });
+                    
+                    if(response.ok) {
+                        const data = await response.json();
+                        localStorage.setItem('studentDriftScore', data.drift_score.toString());
+                        if(data.adwin_detected_now) {
+                             setTimeout(() => {
+                                 alert("Concept Drift Detected! The diagnostic engine recommends returning to foundational studies.");
+                             }, 1000);
+                        }
+                    }
+                } catch(e) {
+                    console.log("Backend offline for ADWIN sync.", e);
+                }
+            });
+
+            // Transition to Survey
+            document.getElementById('ui-next-phase-btn').addEventListener('click', () => {
+                document.getElementById('ui-active-test').style.display = 'none';
+                document.getElementById('ui-survey-section').style.display = 'block';
+            });
+
+            // Transition to Certificate
+            document.getElementById('ui-finish-survey-btn').addEventListener('click', () => {
+                document.getElementById('ui-survey-section').style.display = 'none';
+                document.getElementById('ui-cert-section').style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>

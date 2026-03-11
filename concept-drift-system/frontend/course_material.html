@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Material - LearnGuard</title>
+    <link rel="stylesheet" href="assets/css/course_reading.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="gfg-header">
+        <div class="gfg-logo-area">
+            <!-- LearnGuard Owl Logo Replacement -->
+            <img src="assets/images/learnguard_logo.png" alt="LearnGuard Logo" class="gfg-logo-img" onerror="this.src='https://via.placeholder.com/40x40.png?text=Owl'">
+            <div class="gfg-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Search...">
+            </div>
+        </div>
+
+        <nav class="gfg-nav-links">
+            <a href="courses.html">Courses <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+            <a href="#">Tutorials <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+            <a href="#">Practice <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+            <a href="#">Jobs <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+        </nav>
+
+        <div class="gfg-user-actions">
+            <!-- Mock Profile/Theme Icons -->
+            <div class="gfg-action-icon" style="background: white; color: black;">🌓</div>
+            <div class="gfg-action-icon" style="background: #333; position: relative;">
+                🔔
+                <span style="position:absolute; top:0; right:0; width:8px; height:8px; background:red; border-radius:50%;"></span>
+            </div>
+            <div class="gfg-action-icon" style="background: #ccc; color: black;">U</div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="gfg-layout">
+        <!-- Sidebar -->
+        <aside class="gfg-sidebar">
+            <div class="sidebar-header">
+                <a href="courses.html" style="color: #9e9e9e; text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    Back to Courses
+                </a>
+                <div class="progress-circle">0%</div>
+            </div>
+
+            <div class="article-section">
+                <div class="article-section-title">Articles (1)</div>
+                <div class="article-item active">
+                    <div class="article-item-text">
+                        <span class="article-title" id="sidebar-course-title">Course Material</span>
+                        <span class="article-date">Last Updated: Today</span>
+                    </div>
+                    <div class="status-icon">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="gfg-content">
+            <div class="content-header">
+                <h1 class="content-title" id="main-course-title">Loading Course Material...</h1>
+                <div class="track-actions">
+                    <button class="track-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+                        Prev Track
+                    </button>
+                    <button class="track-btn">
+                        Next Track
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="reading-body" id="main-course-content">
+                <!-- Injected via JS -->
+                <p>Please wait while the material loads. If nothing appears, navigate back to the courses dashboard and select a valid course.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/db.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = LearnGuardDB.getCurrentUser();
+            if(!user || user.role !== 'student') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('id');
+            const course = LearnGuardDB.getCourseById(courseId);
+            
+            if(course) {
+                document.getElementById('sidebar-course-title').innerText = course.title;
+                document.getElementById('main-course-title').innerText = course.title;
+                
+                // Construct reading material based on the description
+                document.getElementById('main-course-content').innerHTML = `
+                    <p>Learning is a continuous journey. Mastering the sequence of characters or numbers is essential to pattern recognition.</p>
+                    <p><strong>Overview:</strong> ${course.description}</p>
+                    <p>To stay effective without burning out, you need a clear framework: understanding the core sequences and when to apply them in data analysis, learning from real-world examples, and filtering meaningful noise.</p>
+                    <p>This approach keeps learning practical and future-ready.</p>
+                    
+                    <h2>1. The Core Sequence</h2>
+                    <p>Understanding the strict order of elements is the foundation. It's not just rote memorization; it's understanding why one element follows another. For instance, in our tracking algorithm (ADWIN), we use a binary sequence to detect learning drift over time.</p>
+                    
+                    <h2>2. Real World Drill</h2>
+                    <p>Theory is one thing; application is everything. When you take the corresponding test for this material, you'll be asked to identify a missing element in a sequence. This tests both your recall and your understanding of the pattern logic.</p>
+                `;
+            } else {
+                document.getElementById('main-course-title').innerText = "General Curriculum";
+                document.getElementById('main-course-content').innerHTML = "<p>Select a specific course from the dashboard to read its tailored material.</p>";
+            }
+        });
+    </script>
+</body>
+</html>

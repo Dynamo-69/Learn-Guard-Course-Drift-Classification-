@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learn Guard Instructor</title>
     <!-- Google Fonts for Data Drive look -->
-    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Zen+Dots&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/teacher.css">
     <!-- Theme Toggle Script -->
     <script src="assets/js/theme.js"></script>
@@ -14,13 +14,13 @@
     <div class="background-grid"></div>
     
     <header class="top-nav">
-        <div class="logo">EDU <span>CORNER</span></div>
+        <div class="logo branding-text">Learn Guard <span>Instructor</span></div>
         <nav class="nav-links">
             <a href="#" class="active">OVERVIEW</a>
             <a href="#">ALERTS</a>
             <a href="#">STUDENTS</a>
             <a href="#">REPORTS</a>
-            <a href="features.html">FEATURES</a>
+            <a href="instructor_features.html">FEATURES</a>
         </nav>
         <div class="nav-actions">
             <button class="icon-btn theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme"></button>
@@ -98,7 +98,7 @@
             </div>
 
             <div class="roster-track-container">
-                <div class="roster-grid">
+                <div class="roster-grid" id="instructor-roster-grid">
                     <!-- Student Items dynamically populated, but putting a few static ones for layout design -->
                     <div class="student-item student-link" data-student-id="101">
                         <div class="student-portrait bg-dark-1">
@@ -199,5 +199,6 @@
     </div>
 
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/instructor_dynamic.js"></script>
 </body>
 </html>
