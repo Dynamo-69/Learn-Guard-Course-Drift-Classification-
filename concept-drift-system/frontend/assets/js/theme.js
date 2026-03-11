@@ -1,7 +1,9 @@
 // Immediate theme application to prevent flash
 (function() {
     const savedTheme = localStorage.getItem('app-theme');
-    const isTeacher = window.location.pathname.includes('index.html') || window.location.pathname.endsWith('/');
+    const isTeacher = window.location.pathname.includes('instructor_dashboard.html') || 
+                      window.location.pathname.includes('instructor_student_dashboard.html') || 
+                      window.location.pathname.endsWith('/');
     const defaultTheme = isTeacher ? 'dark' : 'light';
     const themeToApply = savedTheme || defaultTheme;
     
@@ -14,7 +16,9 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const themeBtn = document.querySelector('.theme-toggle-btn');
-    const isTeacher = window.location.pathname.includes('index.html') || window.location.pathname.endsWith('/');
+    const isTeacher = window.location.pathname.includes('instructor_dashboard.html') || 
+                      window.location.pathname.includes('instructor_student_dashboard.html') || 
+                      window.location.pathname.endsWith('/');
     
     // SVG icons for sun and moon
     const moonIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;

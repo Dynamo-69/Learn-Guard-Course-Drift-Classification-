@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Detail Dashboard - LearnGuard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/instructor_student_dashboard.css">
+    <!-- Theme Toggle Script -->
+    <script src="assets/js/theme.js"></script>
+</head>
+<body>
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-dot active"></div>
+            <div class="nav-dot"></div>
+            <div class="nav-dot"></div>
+            <div class="nav-dot"></div>
+            <div class="nav-dot"></div>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="instructor_dashboard.html" title="Back to Main Dashboard">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1 id="student-name">Loading...</h1>
+                <span class="category">Analytics & Behavioral Health</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme"></button>
+                <input type="text" class="search-bar" placeholder="Search parameters...">
+                <div class="user-avatar user-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <section class="dashboard-grid">
+            
+            <!-- Drift Score Card -->
+            <div class="card drift-score-card">
+                <div class="card-header">Targeted Drift Score</div>
+                <div class="drift-value-large" id="drift-score-value">0.00</div>
+                <div class="action-recommendation">
+                    Action Recommendation: <span id="recommendation-text">Analyzing...</span>
+                </div>
+                <div class="mini-graph">
+                    <svg width="100%" height="60" viewBox="0 0 400 60" preserveAspectRatio="none">
+                        <path id="drift-path" d="M0,50 Q100,20 200,45 T400,30" fill="none" stroke="var(--accent-blue)" stroke-width="3" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Learning Analytics Card -->
+            <div class="card analytics-card">
+                <div class="card-header">Learning Analytics</div>
+                <div>
+                    <div class="analytics-value" id="total-time-value">0</div>
+                    <div class="analytics-label">Total Interaction Time (seconds)</div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill dynamic-progress-fill" id="time-progress-bar"></div>
+                </div>
+                <div class="stat-rows">
+                    <div class="stat-row">
+                        <span class="stat-name">Precision</span>
+                        <span class="stat-val up" id="precision-val">+0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">Recall</span>
+                        <span class="stat-val blue" id="recall-val">+0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-name">Frequency</span>
+                        <span class="stat-val down" id="frequency-val">-0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Small Metric Cards -->
+            <div class="card small-metric-card">
+                <div class="card-header">Topic Mastery</div>
+                <div class="value" id="mastery-value">0%</div>
+                <div class="mini-progress">
+                    <div class="mini-fill fill-green dynamic-progress-fill" id="mastery-progress"></div>
+                </div>
+            </div>
+
+            <div class="card small-metric-card">
+                <div class="card-header">Attendance</div>
+                <div class="value" id="attendance-value">0</div>
+                <div class="mini-progress">
+                    <div class="mini-fill fill-purple dynamic-progress-fill" id="attendance-progress"></div>
+                </div>
+            </div>
+
+            <div class="card small-metric-card">
+                <div class="card-header">Patterns</div>
+                <div class="value" id="patterns-value">0</div>
+                <div class="mini-progress">
+                    <div class="mini-fill fill-blue dynamic-progress-fill" id="patterns-progress"></div>
+                </div>
+            </div>
+
+            <div class="card small-metric-card">
+                <div class="card-header">Accuracy</div>
+                <div class="value" id="accuracy-value">0</div>
+                <div class="mini-progress">
+                    <div class="mini-fill fill-red dynamic-progress-fill" id="accuracy-progress"></div>
+                </div>
+            </div>
+
+            <!-- Donut/Trend Sync Card -->
+            <div class="card donut-card">
+                <div class="card-header donut-trend-header">Trend Sync</div>
+                <div class="donut-container">
+                    <svg class="donut-svg" width="100" height="100" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="rgba(255,255,255,0.05)" stroke-width="8"></circle>
+                        <circle id="donut-circle" class="dynamic-donut-circle" cx="50" cy="50" r="40" fill="transparent" stroke="var(--accent-red)" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                    </svg>
+                    <div class="donut-val" id="donut-text">0.00</div>
+                </div>
+            </div>
+
+            <!-- Behavioral Timeline -->
+            <div class="card timeline-card">
+                <div class="card-header">Behavioral Timeline</div>
+                <div class="value" id="timeline-stat">$0</div>
+                <div class="timeline-graph">
+                    <svg width="100%" height="60" viewBox="0 0 200 60" preserveAspectRatio="none">
+                        <path id="timeline-path" d="M0,50 L40,30 L80,45 L120,15 L160,35 L200,10" fill="none" stroke="var(--accent-purple)" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/instructor_student_dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Guard Instructor</title>
+    <!-- Google Fonts for Data Drive look -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/teacher.css">
+    <!-- Theme Toggle Script -->
+    <script src="assets/js/theme.js"></script>
+</head>
+<body>
+    <div class="background-grid"></div>
+    
+    <header class="top-nav">
+        <div class="logo branding-text">Learn Guard <span>Instructor</span></div>
+        <nav class="nav-links">
+            <a href="#" class="active">OVERVIEW</a>
+            <a href="#">ALERTS</a>
+            <a href="#">STUDENTS</a>
+            <a href="#">REPORTS</a>
+            <a href="instructor_features.html">FEATURES</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme"></button>
+            <button class="icon-btn search-btn" title="Search" aria-label="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+            <button class="icon-btn settings-btn" title="Settings" aria-label="Settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l-.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+            <button class="sign-in-btn">Sign Out</button>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+        <!-- Hero Section -->
+        <div class="hero-grid">
+            <div class="hero-card large-card student-link" data-student-id="1">
+                <div class="card-image bg-gradient-1">
+                    <div class="student-avatars">
+                        <!-- Abstract representations instead of actual photos for privacy/gamified look -->
+                        <div class="avatar-col"><div class="avatar red"></div><div class="avatar-name">P. Santos</div></div>
+                        <div class="avatar-col"><div class="avatar blue"></div><div class="avatar-name">J. Doe</div></div>
+                        <div class="avatar-col"><div class="avatar purple"></div><div class="avatar-name">A. Smith</div></div>
+                        <div class="avatar-col"><div class="avatar green"></div><div class="avatar-name">M. Lee</div></div>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <span class="badge new-badge">CRITICAL</span>
+                    <h2 class="card-title">Students Needing Attention</h2>
+                </div>
+            </div>
+
+            <div class="hero-side-cards">
+                <div class="hero-card medium-card gamified-box">
+                    <div class="card-image bg-gradient-2">
+                        <div class="abstract-metric">
+                            <span class="metric-value">94%</span>
+                            <div class="metric-chart-dummy"></div>
+                        </div>
+                    </div>
+                    <div class="card-overlay vertical-label-overlay">
+                        <span class="vertical-label">CLASS DAILY</span>
+                    </div>
+                </div>
+
+                <div class="hero-card small-card-top">
+                    <div class="card-image bg-gradient-3">
+                        <span class="badge top-badge">INFO</span>
+                        <h3 class="side-title">Knowledge Mastery</h3>
+                    </div>
+                </div>
+
+                <div class="hero-card small-card-bottom student-link" data-student-id="all">
+                    <div class="card-image bg-pattern-1">
+                        <div class="sale-tag">
+                            <span class="sale-label">DRIFT DETECTED</span>
+                            <span class="sale-value">3</span>
+                        </div>
+                        <h3 class="side-title-bottom">Active Alerts</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roster Section -->
+        <section class="roster-section">
+            <div class="section-header">
+                <h2>STUDENT <span class="outline-text">ROSTER</span></h2>
+                <div class="filters">
+                    <button class="filter-btn active">ALL</button>
+                    <button class="filter-btn">AT RISK</button>
+                    <button class="filter-btn">EXCELLING</button>
+                    <button class="filter-btn">DRIFTING</button>
+                </div>
+            </div>
+
+            <div class="roster-track-container">
+                <div class="roster-grid" id="instructor-roster-grid">
+                    <!-- Student Items dynamically populated, but putting a few static ones for layout design -->
+                    <div class="student-item student-link" data-student-id="101">
+                        <div class="student-portrait bg-dark-1">
+                            <div class="status-indicator critical"></div>
+                            <div class="avatar-placeholder silhouette-1"></div>
+                            <span class="badge early-access">AT RISK</span>
+                        </div>
+                        <div class="student-info">
+                            <span class="student-date">09 | MAR</span>
+                            <span class="student-name">Alex M.</span>
+                            <div class="score-badge score-alert">Score: 0.82</div>
+                        </div>
+                    </div>
+                    <div class="student-item student-link" data-student-id="102">
+                        <div class="student-portrait bg-dark-2">
+                            <div class="status-indicator warning"></div>
+                            <div class="avatar-placeholder silhouette-2"></div>
+                            <span class="badge early-access">DRIFTING</span>
+                        </div>
+                        <div class="student-info">
+                            <span class="student-date">10 | MAR</span>
+                            <span class="student-name">Sarah J.</span>
+                            <div class="score-badge score-monitor">Score: 0.51</div>
+                        </div>
+                    </div>
+                    <div class="student-item student-link" data-student-id="103">
+                        <div class="student-portrait bg-dark-3">
+                            <div class="status-indicator stable"></div>
+                            <div class="avatar-placeholder silhouette-3"></div>
+                        </div>
+                        <div class="student-info">
+                            <span class="student-date">10 | MAR</span>
+                            <span class="student-name">David K.</span>
+                            <div class="score-badge score-safe">Score: 0.18</div>
+                        </div>
+                    </div>
+                    <div class="student-item student-link" data-student-id="104">
+                        <div class="student-portrait bg-dark-4">
+                            <div class="status-indicator stable"></div>
+                            <div class="avatar-placeholder silhouette-4"></div>
+                        </div>
+                        <div class="student-info">
+                            <span class="student-date">11 | MAR</span>
+                            <span class="student-name">Emily R.</span>
+                            <div class="score-badge score-safe">Score: 0.22</div>
+                        </div>
+                    </div>
+                    <div class="student-item student-link" data-student-id="105">
+                        <div class="student-portrait bg-dark-1">
+                            <div class="status-indicator critical"></div>
+                            <div class="avatar-placeholder silhouette-1"></div>
+                        </div>
+                        <div class="student-info">
+                            <span class="student-date">11 | MAR</span>
+                            <span class="student-name">Michael B.</span>
+                            <div class="score-badge score-alert">Score: 0.94</div>
+                        </div>
+                    </div>
+                    <div class="student-item student-link" data-student-id="106">
+                        <div class="student-portrait bg-dark-2">
+                            <div class="status-indicator stable"></div>
+                            <div class="avatar-placeholder silhouette-2"></div>
+                             <span class="badge early-access">EXCELLING</span>
+                        </div>
+                        <div class="student-info">
+                            <span class="student-date">12 | MAR</span>
+                            <span class="student-name">Jessica W.</span>
+                            <div class="score-badge score-safe">Score: 0.05</div>
+                        </div>
+                    </div>
+                    <div class="student-item student-link" data-student-id="107">
+                        <div class="student-portrait bg-dark-3">
+                            <div class="status-indicator warning"></div>
+                            <div class="avatar-placeholder silhouette-3"></div>
+                            <span class="badge early-access">DRIFTING</span>
+                        </div>
+                        <div class="student-info">
+                            <span class="student-date">12 | MAR</span>
+                            <span class="student-name">Christopher N.</span>
+                            <div class="score-badge score-monitor">Score: 0.44</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New: ADWIN Algorithm Mechanism -->
+        <section class="mechanism-section">
+            <div class="mechanism-header">
+                <span class="m-label">ALGORITHM</span>
+                <h2 class="m-title">ADWIN <span>Algorithm</span></h2>
+            </div>
+            <div class="mechanism-body">
+                <p>Adaptive Windowing (ADWIN) is a change-detection algorithm from the <em>River</em> library designed for streaming data. It dynamically adjusts its observation window to detect statistically significant shifts in behavioral metrics.</p>
+                <div class="mech-steps">
+                    <div class="m-step"><span>01</span> Student submits an answer — interaction record is created with timestamp, correctness, time taken, and retries.</div>
+                    <div class="m-step"><span>02</span> Feature extractor computes rolling metrics: accuracy rate, time variance, retry frequency, topic error clustering.</div>
+                    <div class="m-step"><span>03</span> ADWIN receives the feature stream and maintains two sub-windows: historical baseline and recent behavior.</div>
+                    <div class="m-step"><span>04</span> If the difference between sub-windows exceeds a statistical threshold, drift is flagged and a score is computed.</div>
+                    <div class="m-step"><span>05</span> Drift score is persisted, alert is queued, and the instructor dashboard is updated in real time.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Right Side Bar matching the original design faintly -->
+    <div class="right-sidebar-decor">
+        <div class="decor-dot"></div>
+        <div class="decor-dot"></div>
+        <div class="decor-dot"></div>
+        <div class="decor-dot"></div>
+        <div class="decor-dot"></div>
+        <div class="decor-dot active"></div>
+        <div class="decor-dot"></div>
+        <div class="decor-dot"></div>
+    </div>
+
+    <!-- Student Detail Modal (Design Alignment) -->
+    <div id="student-detail-modal" class="modal-overlay">
+        <div class="modal-container student-detail-view">
+            <div class="modal-sidebar">
+                <div class="m-avatar">JD</div>
+                <nav class="m-nav">
+                    <div class="m-nav-item active">●</div>
+                    <div class="m-nav-item">○</div>
+                    <div class="m-nav-item">○</div>
+                </nav>
+            </div>
+            
+            <div class="modal-main">
+                <div class="modal-header">
+                    <h2 id="modal-student-name">Dashboard</h2>
+                    <span id="modal-category" class="category-text">Analytics</span>
+                    <button class="close-modal" onclick="closeStudentModal()">×</button>
+                </div>
+
+                <div class="modal-grid">
+                    <div class="m-card main-chart-card">
+                        <div class="m-card-header">Targeted Drift Score</div>
+                        <div class="m-chart-value" id="modal-drift-score">0.82</div>
+                        <div class="m-chart-sub">Action Recommendation: <span id="modal-recommendation">Immediate Intervention</span></div>
+                        <div class="m-mini-graph">
+                            <!-- Placeholder for graph svg -->
+                            <svg width="100%" height="60" viewBox="0 0 200 60">
+                                <path d="M0,50 Q40,10 80,45 T160,20 T200,40" fill="none" stroke="var(--accent-blue)" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="m-card analytics-card">
+                        <div class="m-card-header">Learning Analytics</div>
+                        <div class="m-metric">
+                            <span class="m-val">4,725.05</span>
+                            <span class="m-label">Total Time (s)</span>
+                        </div>
+                        <div class="m-bar-wrap">
+                            <div id="modal-time-bar" class="m-bar-fill"></div>
+                        </div>
+                        <div class="m-stat-list">
+                            <div class="m-stat"><span>Precision</span> <span class="green">+222</span></div>
+                            <div class="m-stat"><span>Recall</span> <span class="blue">+31</span></div>
+                            <div class="m-stat"><span>Frequency</span> <span class="red">-15</span></div>
+                        </div>
+                    </div>
+
+                    <div class="m-card small-metric">
+                        <div class="m-card-header">Topic Mastery</div>
+                        <div class="m-big-num" id="modal-mastery">87%</div>
+                        <div class="m-progress-bar"><div id="modal-mastery-bar" class="m-fill green"></div></div>
+                    </div>
+                    
+                    <div class="m-card small-metric">
+                        <div class="m-card-header">Attendance</div>
+                        <div class="m-big-num">32</div>
+                        <div class="m-progress-bar"><div id="modal-attendance-bar" class="m-fill purple"></div></div>
+                    </div>
+
+                    <div class="m-card small-metric">
+                        <div class="m-card-header">Patterns</div>
+                        <div class="m-big-num">51</div>
+                        <div class="m-progress-bar"><div id="modal-patterns-bar" class="m-fill blue"></div></div>
+                    </div>
+
+                    <div class="m-card small-metric">
+                        <div class="m-card-header">Accuracy</div>
+                        <div class="m-big-num">12</div>
+                        <div class="m-progress-bar"><div id="modal-accuracy-bar" class="m-fill red"></div></div>
+                    </div>
+
+                    <div class="m-card donut-card">
+                        <div class="m-card-header">Trend Sync</div>
+                        <div class="m-donut-box">
+                            <div class="donut-circle"></div>
+                            <span class="donut-val">3,192.00</span>
+                        </div>
+                    </div>
+
+                    <div class="m-card graph-card">
+                        <div class="m-card-header">Behavioral Timeline</div>
+                        <div class="m-big-num">$1282</div>
+                        <div class="m-mini-graph">
+                            <svg width="100%" height="40" viewBox="0 0 100 40">
+                                <path d="M0,35 L20,25 L40,30 L60,10 L80,20 L100,5" fill="none" stroke="var(--accent-purple)" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/instructor_dynamic.js"></script>
+    <script>
+        function closeStudentModal() {
+            document.getElementById('student-detail-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -91,7 +91,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             const user = LearnGuardDB.getCurrentUser();
             if(!user || user.role !== 'student') {
-                window.location.href = 'login.html';
+                window.location.href = 'index.html';
                 return;
             }
 

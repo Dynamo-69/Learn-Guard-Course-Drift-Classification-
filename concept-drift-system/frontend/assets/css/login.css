@@ -1,12 +1,46 @@
 :root {
     --bg-main: #064087; /* For body behind the card */
-    --card-bg-white: #ffffff;
+    --card-bg: #ffffff;
     --text-dark: #333333;
     --text-gray: #a0a0a0;
     --input-bg: #f4f6fb;
     --btn-blue-start: #002366;
     --btn-blue-end: #0a64d1;
     --link-color: #a0a0a0;
+    --branding-color: #ffffff;
+}
+
+.dark-mode {
+    --bg-main: #0b0a1a;
+    --card-bg: #13122c;
+    --text-dark: #f0f0ff;
+    --text-gray: #8c8baf;
+    --input-bg: rgba(255,255,255,0.05);
+    --btn-blue-start: #1a1a2e;
+    --btn-blue-end: #16213e;
+    --link-color: #8c8baf;
+    --branding-color: #9d4edd;
+}
+
+.dark-mode .login-container { background: var(--card-bg); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+.dark-mode h1 { color: var(--branding-color); }
+.dark-mode .title-underline { background-color: var(--branding-color); }
+.dark-mode .selection-btn { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.1); color: var(--text-dark); }
+.dark-mode .selection-btn:hover { border-color: var(--branding-color); color: var(--branding-color); background: rgba(255,255,255,0.05); }
+.dark-mode .form-input { color: var(--text-dark); }
+.dark-mode .form-input:focus { border-color: var(--branding-color); }
+.dark-mode .remember-me input { accent-color: var(--branding-color); }
+.dark-mode .submit-btn { background: linear-gradient(to right, #9d4edd, #ff3366); }
+
+.login-theme-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    background: none;
+    border: none;
+    color: var(--branding-color);
+    cursor: pointer;
+    z-index: 100;
 }
 
 * {
@@ -29,8 +63,8 @@ body {
 .login-container {
     display: flex;
     width: 100%;
-    max-width: 900px;
-    height: 550px;
+    max-width: 1200px;
+    min-height: 700px;
     background: white;
     border-radius: 4px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.3);
@@ -51,7 +85,7 @@ body {
 /* Form Side */
 .form-side {
     flex: 1;
-    background: var(--card-bg-white);
+    background: var(--card-bg);
     padding: 60px 50px;
     position: relative;
     display: flex;
@@ -61,7 +95,7 @@ body {
 /* Typography */
 h1 {
     color: #0b5fb4;
-    font-size: 28px;
+    font-size: 36px;
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -77,7 +111,7 @@ h1 {
 
 p.subtitle {
     color: var(--text-gray);
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.5;
     margin-bottom: 30px;
 }
@@ -103,9 +137,9 @@ p.subtitle {
     background: white;
     border: 2px solid var(--input-bg);
     color: var(--text-dark);
-    padding: 15px 20px;
+    padding: 20px 25px;
     border-radius: 4px;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     cursor: pointer;
     margin-bottom: 15px;
@@ -152,8 +186,8 @@ p.subtitle {
     background: var(--input-bg);
     border: 1px solid transparent;
     border-radius: 4px;
-    padding: 12px 15px 12px 40px;
-    font-size: 14px;
+    padding: 15px 20px 15px 45px;
+    font-size: 18px;
     color: var(--text-dark);
     transition: border-color 0.2s;
 }
@@ -174,7 +208,7 @@ p.subtitle {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .remember-me {
@@ -205,8 +239,8 @@ p.subtitle {
     color: white;
     border: none;
     border-radius: 4px;
-    padding: 12px 30px;
-    font-size: 14px;
+    padding: 15px 35px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: 1px;
     cursor: pointer;
@@ -233,7 +267,7 @@ p.subtitle {
 
 .back-link {
     color: var(--text-gray);
-    font-size: 12px;
+    font-size: 14px;
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -247,7 +281,7 @@ p.subtitle {
 
 .secondary-link {
     color: var(--text-gray);
-    font-size: 12px;
+    font-size: 14px;
     text-decoration: none;
     cursor: pointer;
 }

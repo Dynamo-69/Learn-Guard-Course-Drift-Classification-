@@ -1,23 +1,50 @@
-/* --- Testing UI Container Core --- */
-body.test-mode {
-    background: #f8f9fa; /* Light grey backdrop */
-    color: #333;
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-    overflow-x: hidden;
+:root {
+    --bg-test: #fbfbfd;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --text-primary: #1d1d1f;
+    --text-secondary: #57606f;
+    --border-color: #eee;
+    --accent-blue: #1c7ed6;
+    --nav-bg: #fff;
+    --sidebar-bg: #fff;
 }
 
-.test-navbar {
-    background: #fff;
-    height: 60px;
+:root.dark-mode {
+    --bg-test: #0b0a1a;
+    --bg-card: rgba(19, 18, 44, 0.8);
+    --text-primary: #f0f0ff;
+    --text-secondary: #8c8baf;
+    --border-color: #2d2b55;
+    --accent-blue: #9d4edd;
+    --nav-bg: #13122c;
+    --sidebar-bg: #13122c;
+}
+
+body.test-mode {
+    background: var(--bg-test);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar-actions {
     display: flex;
     align-items: center;
-    padding: 0 20px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    gap: 15px;
+    margin-left: auto;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .navbar-brand {
@@ -33,12 +60,12 @@ body.test-mode {
 .navbar-title {
     font-size: 18px;
     font-weight: 800;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .navbar-title span {
     font-weight: 400;
-    color: #1c7ed6;
+    color: var(--accent-blue);
 }
 
 .exit-test-link {
@@ -58,14 +85,14 @@ body.test-mode {
 
 .test-sidebar {
     width: 250px;
-    background: #fff;
-    border-right: 1px solid #eee;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
     padding: 20px;
 }
 
 .test-sidebar h3 {
     font-size: 14px;
-    color: #666;
+    color: var(--text-secondary);
     text-transform: uppercase;
     margin-bottom: 20px;
 }
@@ -81,7 +108,7 @@ body.test-mode {
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
-    color: #444;
+    color: var(--text-secondary);
     transition: background 0.2s;
 }
 
@@ -90,10 +117,10 @@ body.test-mode {
 }
 
 .test-nav-list li.active {
-    background: #e7f5ff;
-    color: #1c7ed6;
+    background: rgba(28, 126, 214, 0.1);
+    color: var(--accent-blue);
     font-weight: 600;
-    border-left: 3px solid #1c7ed6;
+    border-left: 3px solid var(--accent-blue);
 }
 
 /* --- Main Content Area --- */
@@ -101,17 +128,20 @@ body.test-mode {
     flex: 1;
     padding: 40px;
     position: relative;
-    background: #f8f9fa;
+    background: var(--bg-test);
 }
 
 .test-card {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    background: var(--bg-card);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
     padding: 40px;
-    max-width: 800px;
+    max-width: 850px;
     margin: 0 auto;
     position: relative;
+    border: 1px solid var(--border-color);
 }
 
 /* Base Modal Style */
@@ -197,18 +227,30 @@ body.test-mode {
 }
 
 .drift-score-badge {
-    display: none;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 14px;
     font-weight: 700;
-    border: 1px solid #ced4da;
-    background: #f8f9fa;
-    color: #495057;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+    background: #fff;
+    color: #1d1d1f;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    letter-spacing: -0.2px;
+}
+
+.drift-badge-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-right: 4px;
+}
+
+.drift-score-badge span {
+    font-variant-numeric: tabular-nums;
 }
 
 .timer-box {
@@ -234,7 +276,7 @@ body.test-mode {
 .question-prompt {
     font-size: 18px;
     font-weight: 600;
-    color: #2f3542;
+    color: var(--text-primary);
     margin-bottom: 25px;
     line-height: 1.5;
 }
@@ -250,12 +292,12 @@ body.test-mode {
     align-items: center;
     gap: 15px;
     padding: 15px 20px;
-    border: 1px solid #eee;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
     font-size: 15px;
-    color: #57606f;
+    color: var(--text-secondary);
 }
 
 .mcq-label:hover {

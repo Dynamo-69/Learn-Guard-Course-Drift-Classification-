@@ -5,8 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     studentLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             const studentId = link.getAttribute('data-student-id');
-            // Navigate to the student dashboard
-            window.location.href = `student.html?id=${studentId}`;
+            // Navigate to the student dashboard for instructors
+            window.location.href = `instructor_student_dashboard.html?student_id=${studentId}`;
         });
     });
 

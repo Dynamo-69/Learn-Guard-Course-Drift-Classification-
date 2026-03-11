@@ -8,9 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/test_session.css">
     
-    <!-- MathJax for LaTeX Rendering -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Theme Toggle Script -->
+    <script src="assets/js/theme.js"></script>
 </head>
 <body class="test-mode">
 
@@ -20,7 +19,10 @@
             <img src="assets/images/learnguard_logo.png" alt="LearnGuard Logo" class="navbar-logo" onerror="this.src='https://via.placeholder.com/40x40.png?text=Owl'">
             <div class="navbar-title">Learn Guard <span>Student</span></div>
         </div>
-        <a href="courses.html" class="exit-test-link">Exit Test</a>
+        <div class="navbar-actions">
+            <button class="icon-btn theme-toggle-btn student-theme-btn" title="Toggle Theme" aria-label="Toggle Theme"></button>
+            <a href="courses.html" class="exit-test-link">Exit Test</a>
+        </div>
     </header>
 
     <!-- Removed Secure Gate -->
@@ -42,7 +44,8 @@
             <div class="test-card" id="ui-active-test">
                 <div class="timer-header">
                     <div class="drift-score-badge" id="ui-drift-badge">
-                        Drift: <span id="ui-drift-val">0</span>%
+                        <span class="drift-badge-label">Drift Score</span>
+                        <span id="ui-drift-val">0</span>%
                     </div>
                     <div class="timer-box">
                         <div class="timer-circle"></div>
@@ -109,7 +112,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             const user = LearnGuardDB.getCurrentUser();
             if(!user || user.role !== 'student') {
-                window.location.href = 'login.html';
+                window.location.href = 'index.html';
                 return;
             }
 

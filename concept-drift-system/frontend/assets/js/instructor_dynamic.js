@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Role Verification & Branding injection
     const user = LearnGuardDB.getCurrentUser();
     if (!user || user.role !== 'instructor') {
-        window.location.href = 'login.html';
+        window.location.href = 'index.html';
         return;
     }
     
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (signOutBtn) {
         signOutBtn.addEventListener('click', () => {
             LearnGuardDB.logout();
-            window.location.href = 'login.html';
+            window.location.href = 'index.html';
         });
     }
 
@@ -42,14 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderDashboard(alerts) {
-        // Find total distinct students who drifted
-        const driftedStudents = new Set(alerts.map(a => a.student_id));
-        
         // Update top Hero Card #3
         const alertTag = document.querySelector('.sale-value');
         if(alertTag) alertTag.innerText = alerts.length;
 
-        // Render roster track
         const container = document.getElementById('instructor-roster-grid');
         if(!container) return;
         
@@ -73,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const dateStr = new Date(alert.timestamp).toLocaleDateString();
             const score = alert.drift_score.toFixed(2);
             
-            // Determine severity UI
             let severityClass = 'warning';
             let badgeText = 'DRIFTING';
             let scoreClass = 'score-monitor';
@@ -84,11 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 scoreClass = 'score-alert';
             }
             
-            // Cycle through abstract silhouette placeholders (1 to 4) dynamically
             const silNum = (index % 4) + 1;
 
             const html = `
-                <div class="student-item student-link" data-student-id="${alert.student_id}">
+                <div class="student-item student-link" data-student-id="${alert.student_id}" onclick="window.location.href='instructor_student_dashboard.html?student_id=${alert.student_id}'">
                     <div class="student-portrait bg-dark-${silNum}">
                         <div class="status-indicator ${severityClass}"></div>
                         <div class="avatar-placeholder silhouette-${silNum}"></div>
@@ -106,9 +100,68 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 3. Detailed Student Modal Logic
+    window.openStudentModal = async function(studentId, driftScore) {
+        const modal = document.getElementById('student-detail-modal');
+        if(!modal) return;
+        
+        modal.style.display = 'flex';
+        
+        // Reset UI with placeholders
+        document.getElementById('modal-student-name').innerText = studentId.split('@')[0];
+        document.getElementById('modal-drift-score').innerText = driftScore.toFixed(2);
+        
+        const recommendation = document.getElementById('modal-recommendation');
+        if (driftScore > 0.6) {
+            recommendation.innerText = "Schedule Immediate 1-on-1 Review";
+            recommendation.style.color = "var(--accent-red)";
+        } else if (driftScore > 0.3) {
+            recommendation.innerText = "Monitor Behavioral Patterns";
+            recommendation.style.color = "#f39c12";
+        } else {
+            recommendation.innerText = "Maintain Current Learning Track";
+            recommendation.style.color = "var(--accent-green)";
+        }
+
+        try {
+            const res = await fetch(`${API_BASE}/student/${studentId}/stats`);
+            if(!res.ok) throw new Error("Failed stats");
+            const stats = await res.json();
+            
+            // Calculate real metrics
+            const totalAccuracy = (stats.filter(s => s.correct).length / stats.length * 100) || 0;
+            const totalTime = stats.reduce((acc, s) => acc + s.time_taken, 0);
+            const distinctTopics = new Set(stats.map(s => s.topic)).size;
+            
+            // Populate Modal
+            document.getElementById('modal-mastery').innerText = `${totalAccuracy.toFixed(0)}%`;
+            document.getElementById('modal-mastery-bar').style.width = `${totalAccuracy}%`;
+            
+            const timeVal = document.querySelector('.m-metric .m-val');
+            if(timeVal) timeVal.innerText = totalTime.toLocaleString();
+            document.getElementById('modal-time-bar').style.width = `${Math.min(100, (totalTime/5000)*100)}%`;
+            
+            // Mock attendance based on interaction dates
+            const activeDays = new Set(stats.map(s => new Date(s.timestamp).toDateString())).size;
+            const attendanceNum = document.querySelector('.attendance-card .m-big-num') || {innerText: ''}; // Placeholder selector fix
+            // Re-selecting by structure
+            const bigNums = document.querySelectorAll('.m-big-num');
+            bigNums[1].innerText = activeDays; // Attendance index
+            document.getElementById('modal-attendance-bar').style.width = `${(activeDays/10)*100}%`;
+            
+            bigNums[2].innerText = distinctTopics; // Patterns/Topics index
+            document.getElementById('modal-patterns-bar').style.width = `${(distinctTopics/5)*100}%`;
+            
+            bigNums[3].innerText = stats.length; // Raw interaction count at Accuracy position
+            document.getElementById('modal-accuracy-bar').style.width = `${(stats.length/30)*100}%`;
+
+        } catch(e) {
+            console.error("Detail fetch error", e);
+        }
+    }
+
     // Initialize View
     fetchAlerts();
 
-    // Auto-refresh every 10 seconds
     setInterval(fetchAlerts, 10000);
 });

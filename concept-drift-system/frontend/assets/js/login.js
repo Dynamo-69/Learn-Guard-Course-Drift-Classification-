@@ -83,7 +83,7 @@ const appState = {
             if (this.role === 'student') {
                 window.location.href = 'student_home.html';
             } else if (this.role === 'instructor') {
-                window.location.href = 'index.html';
+                window.location.href = 'instructor_dashboard.html';
             }
         } else {
             alert('Invalid credentials. Please use student@learnguard.com or instructor@learnguard.com with password123.');

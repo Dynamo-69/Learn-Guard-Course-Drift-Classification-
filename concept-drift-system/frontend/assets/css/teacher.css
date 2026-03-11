@@ -517,3 +517,313 @@ h1, h2, h3, .logo, .nav-links a, .badge, .sale-label {
     box-shadow: 0 0 8px var(--accent-purple);
 }
 
+/* Mechanism Section - Design Alignment */
+.mechanism-section {
+    margin-top: 60px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.mechanism-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--accent-purple);
+}
+
+.mechanism-header {
+    margin-bottom: 30px;
+}
+
+.m-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.m-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+.m-title span {
+    color: var(--accent-red);
+}
+
+.mechanism-body p {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 800px;
+}
+
+.mech-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+}
+
+.m-step {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.m-step span {
+    color: var(--accent-red);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* Student Detail Modal - Premium Design */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.85);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none; /* Controlled via JS */
+    align-items: center;
+    justify-content: center;
+}
+
+.student-detail-view {
+    width: 90%;
+    max-width: 1200px;
+    height: 85vh;
+    background: #13122c;
+    border-radius: 24px;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 50px 100px rgba(0,0,0,0.6);
+}
+
+.modal-sidebar {
+    width: 80px;
+    background: #2a285c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    gap: 40px;
+}
+
+.m-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-purple);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.m-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.m-nav-item {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    cursor: pointer;
+}
+
+.m-nav-item.active {
+    color: var(--accent-purple);
+}
+
+.modal-main {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    background: #0b0a1a;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.modal-header h2 {
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.category-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-top: 5px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.close-modal:hover { opacity: 1; }
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(150px, auto);
+    gap: 20px;
+}
+
+.m-card {
+    background: #13122c;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.m-card-header {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 15px;
+}
+
+.main-chart-card {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.m-chart-value {
+    font-size: 64px;
+    font-weight: 900;
+    color: white;
+}
+
+.m-chart-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.m-chart-sub span {
+    color: var(--accent-red);
+    font-weight: 600;
+}
+
+.analytics-card {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.m-val {
+    font-size: 32px;
+    font-weight: 800;
+    display: block;
+}
+
+.m-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+}
+
+.m-bar-wrap {
+    height: 40px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.m-bar-fill {
+    height: 100%;
+    background: var(--accent-purple);
+    border-radius: 8px;
+}
+
+.m-stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.m-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+}
+
+.m-stat .green { color: var(--accent-green); }
+.m-stat .blue { color: var(--accent-blue); }
+.m-stat .red { color: var(--accent-red); }
+
+.m-big-num {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.m-progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin-top: 10px;
+}
+
+.m-fill { height: 100%; border-radius: 2px; }
+.m-fill.green { background: var(--accent-green); }
+.m-fill.purple { background: var(--accent-purple); }
+.m-fill.blue { background: var(--accent-blue); }
+.m-fill.red { background: var(--accent-red); }
+
+.m-donut-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.donut-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 8px solid var(--accent-red);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 0 70%); /* Mock half donut */
+}
+
+.donut-val {
+    font-size: 16px;
+    font-weight: 700;
+}

@@ -14,23 +14,12 @@ except ImportError:
 
 def main():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    input_path = os.path.join(base_dir, 'data', 'drift_scores.csv')
+    input_path = os.path.join(base_dir, 'data', 'features.csv')
     model_path = os.path.join(base_dir, 'data', 'risk_model.pkl')
     
     print(f"Loading data from {input_path}")
     df = pd.read_csv(input_path)
     
-    # In drift_score.py, time_norm wasn't explicitly saved as a column, so we recreate it if missing
-    if 'time_norm' not in df.columns:
-        epsilon = 1e-9
-        inv_time = 1.0 / (df['avg_time'] + epsilon)
-        min_inv = inv_time.min()
-        max_inv = inv_time.max()
-        if max_inv > min_inv:
-            df['time_norm'] = (inv_time - min_inv) / (max_inv - min_inv)
-        else:
-            df['time_norm'] = 0.0
-            
     # Drop rows with missing values
     initial_len = len(df)
     df = df.dropna()
@@ -38,12 +27,20 @@ def main():
     if dropped > 0:
         print(f"Dropped {dropped} rows with missing values.")
         
+    # Calculate a drift_score for labeling if not present
+    if 'drift_score' not in df.columns:
+        # Simple heuristic: high accuracy drop or high guess rate
+        df['drift_score'] = (df['accuracy_drop'] * 0.7 + df['guess_rate'] * 0.3)
+
     # Create a binary label 'at_risk' where 1 means drift_score > 0.6
     df['at_risk'] = (df['drift_score'] > 0.6).astype(int)
     print(f"Distribution of 'at_risk':\n{df['at_risk'].value_counts()}")
     
-    # Use specified features
-    features = ['rolling_accuracy', 'avg_time', 'guess_rate', 'retry_rate', 'accuracy_drop', 'time_norm']
+    # Use specified features including advanced ones
+    features = [
+        'rolling_accuracy', 'avg_time', 'time_variance', 
+        'topic_error_cluster', 'guess_rate', 'retry_rate', 'accuracy_drop'
+    ]
     
     X = df[features]
     y = df['at_risk']

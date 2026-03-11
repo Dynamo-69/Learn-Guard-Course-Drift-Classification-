@@ -2,9 +2,10 @@ import os
 from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import desc
+from sqlalchemy import desc, func
 from pydantic import BaseModel
 from river.drift import ADWIN
+import numpy as np
 
 from database import get_db, StudentInteraction, DriftAlert
 
@@ -71,9 +72,30 @@ def submit_answer(submission: AnswerSubmission, db: Session = Depends(get_db)):
     drift_score = min(1.0, max(0.0, float(drift_score)))
 
     risk_level = "SAFE"
-    if drift_score > 0.6 or drift_detected:
+    
+    # Advanced Metrics Integration (as per Phase 02 requirements)
+    # 1. Fetch recent history for this student
+    recent_interactions = db.query(StudentInteraction).filter(
+        StudentInteraction.student_id == submission.student_id
+    ).order_by(desc(StudentInteraction.timestamp)).limit(10).all()
+    
+    # 2. Compute Time Variance (rolling std of time_taken)
+    times = [float(r.time_taken) for r in recent_interactions]
+    time_variance = np.std(times) if len(times) > 1 else 0.0
+    
+    # 3. Topic Error Clustering (rolling sum of errors per topic)
+    topic_errors = db.query(func.count(StudentInteraction.id)).filter(
+        StudentInteraction.student_id == submission.student_id,
+        StudentInteraction.topic == submission.topic,
+        StudentInteraction.correct == 0
+    ).order_by(desc(StudentInteraction.timestamp)).limit(5).scalar() or 0
+    
+    # Final Risk Logic (Design-specified: 0.3-0.6 MONITOR, 0.6-1.0 ALERT)
+    # Heuristic: combine ADWIN estimation with topic error clustering and variance
+    # If topic errors are high (e.g., 3+ in last 5), escalate risk
+    if drift_score > 0.6 or drift_detected or topic_errors >= 3:
         risk_level = "ALERT"
-    elif drift_score > 0.3:
+    elif drift_score > 0.3 or topic_errors >= 1 or time_variance > 10:
         risk_level = "MONITOR"
     
     alert_sent = False

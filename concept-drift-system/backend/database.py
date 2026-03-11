@@ -9,11 +9,25 @@ from sqlalchemy.orm import sessionmaker
 # Load environment variables from .env file
 load_dotenv()
 
-# Get the database URL from the environment, provide a default fallback for safety
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@localhost:5432/concept_drift")
+# Get the database URL from the environment
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+# Fallback to local SQLite for development if no DATABASE_URL is provided
+if not DATABASE_URL:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    DATA_DIR = os.path.join(os.path.dirname(BASE_DIR), "data")
+    if not os.path.exists(DATA_DIR):
+        os.makedirs(DATA_DIR)
+    SQLITE_PATH = os.path.join(DATA_DIR, "concept_drift.db")
+    DATABASE_URL = f"sqlite:///{SQLITE_PATH}"
+    print(f"Using local SQLite database at: {SQLITE_PATH}")
 
 # Create SQLAlchemy engine
-engine = create_engine(DATABASE_URL)
+# Note: check_same_thread=False is needed for SQLite when used with FastAPI
+if DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+else:
+    engine = create_engine(DATABASE_URL)
 
 # Create SessionLocal class
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

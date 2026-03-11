@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -27,8 +28,10 @@ app.add_middleware(
 # Let's mount the routes directly or add prefix if wanted.
 app.include_router(router)
 
-# Serve the frontend static files
-app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
+# Serve the frontend static files with absolute path
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.join(os.path.dirname(BASE_DIR), "frontend")
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
 
 @app.get("/")
 def read_root():

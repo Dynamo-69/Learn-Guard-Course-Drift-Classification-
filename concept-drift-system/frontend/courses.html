@@ -83,7 +83,7 @@
             // Check auth
             const user = window.LearnGuardDB.getCurrentUser();
             if(!user || user.role !== 'student') {
-                window.location.href = 'login.html';
+                window.location.href = 'index.html';
                 return;
             }
 
