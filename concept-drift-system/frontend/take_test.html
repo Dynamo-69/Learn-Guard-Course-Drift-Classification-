@@ -16,11 +16,11 @@
 
     <!-- Top Navigation -->
     <header class="test-navbar">
-        <div style="display:flex; align-items:center; gap:15px;">
-            <img src="assets/images/learnguard_logo.png" alt="LearnGuard Logo" style="height:35px;" onerror="this.src='https://via.placeholder.com/40x40.png?text=Owl'">
-            <div style="font-size: 18px; font-weight: 800; color:#333;">Learn Guard <span style="font-weight:400; color:#1c7ed6;">Student</span></div>
+        <div class="navbar-brand">
+            <img src="assets/images/learnguard_logo.png" alt="LearnGuard Logo" class="navbar-logo" onerror="this.src='https://via.placeholder.com/40x40.png?text=Owl'">
+            <div class="navbar-title">Learn Guard <span>Student</span></div>
         </div>
-        <a href="courses.html" style="text-decoration:none; color:#666; font-size:14px;">Exit Test</a>
+        <a href="courses.html" class="exit-test-link">Exit Test</a>
     </header>
 
     <!-- Removed Secure Gate -->
@@ -41,6 +41,9 @@
             <!-- Phase 2: Active Test Container -->
             <div class="test-card" id="ui-active-test">
                 <div class="timer-header">
+                    <div class="drift-score-badge" id="ui-drift-badge">
+                        Drift: <span id="ui-drift-val">0</span>%
+                    </div>
                     <div class="timer-box">
                         <div class="timer-circle"></div>
                         <span id="ui-timer-text">Time left: 1:56:45</span>
@@ -58,14 +61,14 @@
                 </div>
 
                 <button class="submit-test-btn" id="ui-submit-mcq-btn">Submit Answer</button>
-                <button class="submit-test-btn" id="ui-next-phase-btn" style="display:none; background:#1e90ff;">Continue</button>
-                <div style="clear:both;"></div>
+                <button class="submit-test-btn continue-btn" id="ui-next-phase-btn">Continue</button>
+                <div class="row-clear"></div>
             </div>
 
             <!-- Phase 4: Post-Test Survey -->
             <div class="test-card survey-section" id="ui-survey-section">
-                <h3 style="margin-bottom:10px; color:#2f3542;">Create surveys</h3>
-                <p style="font-size:14px; color:#747d8c; margin-bottom: 25px;">Include a few survey questions at the end of an assessment to gather feedback.</p>
+                <h3>Create surveys</h3>
+                <p>Include a few survey questions at the end of an assessment to gather feedback.</p>
                 
                 <div class="question-prompt">How satisfied are you with our service?</div>
                 <div class="mcq-options">
@@ -74,8 +77,8 @@
                     <label class="mcq-label"><input type="radio" name="survey" class="mcq-radio"> C. Dissatisfied</label>
                 </div>
                 
-                <button class="submit-test-btn" id="ui-finish-survey-btn" style="background:#1e90ff;">Confirm & Get Certificate</button>
-                <div style="clear:both;"></div>
+                <button class="submit-test-btn finish-survey-btn" id="ui-finish-survey-btn">Confirm & Get Certificate</button>
+                <div class="row-clear"></div>
             </div>
 
             <!-- Phase 5: Certification -->
@@ -87,15 +90,15 @@
                     <div class="cert-name" id="ui-cert-name">John Doe</div>
                     <div class="cert-footer">For successfully completing the Concept Sequence & Drift Diagnostic Test.</div>
                 </div>
-                <button class="submit-test-btn" onclick="window.location.href='courses.html'" style="float:none;">Return to Dashboard</button>
+                <button class="submit-test-btn cert-return-btn" onclick="window.location.href='courses.html'">Return to Dashboard</button>
             </div>
             
             <!-- Proctoring Warning Bubble (Hidden) -->
             <div class="proctor-warning-overlay" id="ui-proctor-warning">
-                <div style="font-size: 40px; color: #f39c12; margin-bottom:15px;">⚠️</div>
-                <h3 style="margin:0 0 10px 0;">Prevent tab switching</h3>
-                <p style="color:#666; font-size:14px; margin:0;">We have detected you leaving the Test. This event has been logged.</p>
-                <button onclick="document.getElementById('ui-proctor-warning').style.display='none';" style="margin-top:20px; padding:10px 20px; background:#f39c12; color:white; border:none; border-radius:4px; cursor:pointer;">Acknowledge</button>
+                <div class="proctor-icon">⚠️</div>
+                <h3 class="proctor-title">Prevent tab switching</h3>
+                <p class="proctor-text">We have detected you leaving the Test. This event has been logged.</p>
+                <button onclick="document.getElementById('ui-proctor-warning').style.display='none';" class="proctor-ack-btn">Acknowledge</button>
             </div>
         </main>
     </div>
@@ -180,35 +183,47 @@
                 const feedbackBox = document.getElementById('ui-feedback-box');
                 const feedbackText = document.getElementById('ui-feedback-text');
 
-                // Instant Feedback UI styling
+                // 1. Instant UI Phase (Before network)
                 feedbackBox.style.display = 'block';
                 
                 // Reset styling
                 document.querySelectorAll('.mcq-label').forEach(lbl => {
                     lbl.classList.remove('submitted-wrong', 'submitted-right');
-                    lbl.querySelector('.icon-slot').innerText = '';
+                    const icon = lbl.querySelector('.icon-slot');
+                    if(icon) icon.innerText = '';
                 });
 
                 if(isCorrect) {
                     selectedLabel.classList.add('submitted-right');
-                    selectedLabel.querySelector('.icon-slot').innerText = '✓';
+                    const icon = selectedLabel.querySelector('.icon-slot');
+                    if(icon) icon.innerText = '✓';
+                    
                     feedbackBox.style.backgroundColor = '#d4edda';
                     feedbackBox.style.borderColor = '#c3e6cb';
                     feedbackBox.style.color = '#155724';
                     feedbackText.innerText = 'Correct! Excellent pattern recognition.';
                 } else {
                     selectedLabel.classList.add('submitted-wrong');
-                    selectedLabel.querySelector('.icon-slot').innerText = '❌';
-                    feedbackText.innerText = `That is incorrect, study section "${test.courseId}" again.`;
+                    const icon = selectedLabel.querySelector('.icon-slot');
+                    if(icon) icon.innerText = '❌';
+
+                    feedbackBox.style.backgroundColor = '#fff3cd'; // Default yellow/orange for incorrect
+                    feedbackBox.style.borderColor = '#ffeaa7';
+                    feedbackBox.style.color = '#d63031';
+                    
+                    const course = LearnGuardDB.getCourseById(test.courseId);
+                    const courseTitle = course ? course.title : test.courseId;
+                    feedbackText.innerText = `That is incorrect. Review "${courseTitle}" to improve your understanding.`;
                 }
 
-                // Swap buttons
+                // Swap buttons immediately
                 document.getElementById('ui-submit-mcq-btn').style.display = 'none';
                 document.getElementById('ui-next-phase-btn').style.display = 'block';
 
-                // Send interaction to ADWIN Backend
+                // 2. Background Sync Phase (ADWIN Backend)
                 const timeTaken = Math.round((Date.now() - startTime) / 1000);
                 try {
+                    console.log("Submitting to backend:", { student_id: user.email, question_id: test.id, correct: isCorrect });
                     const response = await fetch('http://127.0.0.1:8000/submit_answer', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -224,15 +239,42 @@
                     
                     if(response.ok) {
                         const data = await response.json();
+                        console.log("Backend response:", data);
+                        
+                        // Update UI with Drift Score
+                        const driftPercent = Math.round(data.drift_score * 100);
+                        const badge = document.getElementById('ui-drift-badge');
+                        const valSpan = document.getElementById('ui-drift-val');
+                        
+                        badge.style.display = 'inline-flex';
+                        valSpan.innerText = driftPercent;
+                        
+                        // Color coding
+                        if(data.risk_level === 'ALERT') {
+                            badge.style.background = '#fff5f5';
+                            badge.style.color = '#c53030';
+                            badge.style.borderColor = '#feb2b2';
+                        } else if(data.risk_level === 'MONITOR') {
+                            badge.style.background = '#fffaf0';
+                            badge.style.color = '#c05621';
+                            badge.style.borderColor = '#fbd38d';
+                        } else {
+                            badge.style.background = '#f0fff4';
+                            badge.style.color = '#2f855a';
+                            badge.style.borderColor = '#9ae6b4';
+                        }
+
                         localStorage.setItem('studentDriftScore', data.drift_score.toString());
                         if(data.adwin_detected_now) {
                              setTimeout(() => {
                                  alert("Concept Drift Detected! The diagnostic engine recommends returning to foundational studies.");
-                             }, 1000);
+                             }, 500);
                         }
+                    } else {
+                        console.error("Backend error status:", response.status);
                     }
                 } catch(e) {
-                    console.log("Backend offline for ADWIN sync.", e);
+                    console.warn("Backend offline for ADWIN sync. Drift score will not update server-side.", e);
                 }
             });
 

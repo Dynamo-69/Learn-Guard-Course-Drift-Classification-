@@ -108,6 +108,43 @@ body {
     font-size: 12px;
 }
 
+.gfg-action-icon.theme-toggle {
+    background: white;
+    color: black;
+}
+
+.gfg-action-icon.notifications {
+    background: #333;
+    position: relative;
+}
+
+.gfg-action-icon.user-profile-icon {
+    background: #ccc;
+    color: black;
+}
+
+.noti-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background: red;
+    border-radius: 50%;
+}
+
+.sidebar-back-link {
+    color: #9e9e9e;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.sidebar-back-link:hover {
+    color: white;
+}
+
 /* --- Main Layout --- */
 .gfg-layout {
     display: flex;

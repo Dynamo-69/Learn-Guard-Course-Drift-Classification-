@@ -60,29 +60,21 @@ def submit_answer(submission: AnswerSubmission, db: Session = Depends(get_db)):
             drift_point = i
             # Once detected, ADWIN resets its internal window automatically
 
-    # Current window width and variance give us an idea of the stability/drift score
-    # Narrow window = recent drift or high variance
-    window_width = adwin.width
-    variance = adwin.variance
+    # 4. Use ADWIN's internal estimation (mean of current window) for the Drift Score
+    # adwin.estimation represents the current accuracy (0.0 to 1.0)
+    # Drift Score = 1.0 - accuracy (proportion of recent errors)
+    current_accuracy = adwin.estimation
+    drift_score = 1.0 - current_accuracy
     
-    # Calculate a normalized Drift Score to show on UI
-    # Lower width means recent drift has chopped the window
-    # High variance means the student is inconsistent
-    if window_width == 0:
-        drift_score = 1.0 # Max drift right after reset
-    else:
-        # A simple heuristic mapping width and variance to a 0.0-1.0 score
-        # Assuming maximum stable width we care about is ~30 interactions
-        width_penalty = max(0, (30 - window_width) / 30.0) 
-        drift_score = 0.5 * width_penalty + 0.5 * variance
-    
-    drift_score = min(1.0, max(0.0, drift_score))
+    # Optional enhancement: incorporate variance for "stability" confidence
+    # But accuracy drop is the most direct indicator for the user
+    drift_score = min(1.0, max(0.0, float(drift_score)))
 
-    risk_level = "NORMAL"
+    risk_level = "SAFE"
     if drift_score > 0.6 or drift_detected:
-        risk_level = "HIGH"
+        risk_level = "ALERT"
     elif drift_score > 0.3:
-        risk_level = "MODERATE"
+        risk_level = "MONITOR"
     
     alert_sent = False
     
@@ -92,19 +84,27 @@ def submit_answer(submission: AnswerSubmission, db: Session = Depends(get_db)):
         alert = DriftAlert(
             student_id=submission.student_id,
             drift_score=drift_score,
-            risk_level="HIGH", 
+            risk_level="ALERT", 
             reason=f"ADWIN detected a significant performance drift in topic: {submission.topic}"
         )
         db.add(alert)
         db.commit()
         alert_sent = True
             
+    # 5. Trigger background analysis (Celery) for deeper inspection
+    try:
+        from worker import analyze_drift
+        analyze_drift.delay(submission.student_id, submission.topic)
+    except Exception as e:
+        print(f"Failed to queue background task: {e}")
+
     return {
         "drift_score": float(drift_score),
         "risk_level": risk_level,
         "alert_sent": alert_sent,
         "adwin_detected_now": drift_detected and drift_point == len(interactions) - 1
     }
+@router.get("/alerts")
 def get_alerts(db: Session = Depends(get_db)):
     """Returns all unresolved drift alerts sorted by drift_score descending."""
     alerts = db.query(DriftAlert).filter(
@@ -121,3 +121,9 @@ def get_student_stats(student_id: str, db: Session = Depends(get_db)):
     ).order_by(desc(StudentInteraction.timestamp)).limit(30).all()
     
     return interactions
+
+@router.get("/students")
+def get_students(db: Session = Depends(get_db)):
+    """Returns a list of unique student IDs who have interactions."""
+    students = db.query(StudentInteraction.student_id).distinct().all()
+    return [s[0] for s in students]
